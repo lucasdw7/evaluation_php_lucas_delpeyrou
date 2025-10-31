@@ -24,8 +24,13 @@ $router->setGrantChecker(new ArrayGrantChecker($_SESSION["grants"] ?? ["ROLE_PUB
 
 /** Ajouter les routes */
 $router->map(Route::controller('GET', '/', SecurityController::class, 'index'));
+$router->map(Route::controller('GET', '/register', SecurityController::class, 'register'));
+$router->map(Route::controller('POST', '/register', SecurityController::class, 'register'));
 $router->map(Route::controller('GET', '/login', SecurityController::class, 'login'));
 $router->map(Route::controller('POST', '/login', SecurityController::class, 'login'));
+$router->map(Route::controller('GET', '/logout', SecurityController::class, 'logout'));
+$router->map(Route::controller('GET', '/book', SecurityController::class, 'book'));
+$router->map(Route::controller('POST', '/book', SecurityController::class, 'book'));
 
 try {
     $router->dispatch();
